@@ -11,10 +11,28 @@ class LanguageController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $languages = Language::latest()->paginate(10);
-        return view('dashboard.languages.index' , compact('languages'));
+        $query = Language::query();
+
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        $sort = $request->get('sort', 'latest');
+        if ($sort == 'oldest') {
+            $query->oldest();
+        } elseif ($sort == 'name_asc') {
+            $query->orderBy('title', 'asc');
+        } elseif ($sort == 'name_desc') {
+            $query->orderBy('title', 'desc');
+        } else {
+            $query->latest();
+        }
+
+        $languages = $query->paginate(10)->appends($request->all());
+
+        return view('dashboard.languages.index', compact('languages'));
     }
 
     /**
@@ -30,7 +48,7 @@ class LanguageController extends Controller
      */
     public function store(Request $request)
     {
-         $request->validate([
+        $request->validate([
             'title' => 'required',
         ]);
         Language::create([
@@ -53,13 +71,13 @@ class LanguageController extends Controller
      */
     public function edit(Language $language)
     {
-        return view('dashboard.languages.edit' , compact('language'));
+        return view('dashboard.languages.edit', compact('language'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,Language $language)
+    public function update(Request $request, Language $language)
     {
         $request->validate([
             'title' => 'required',

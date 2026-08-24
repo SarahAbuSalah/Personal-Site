@@ -13,10 +13,32 @@ class ExperienceController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $experiences = Experience::latest()->paginate(10);
-        return view('dashboard.experiences.index' , compact('experiences'));
+        $query = Experience::query();
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('title', 'like', '%' . $request->search . '%')
+                    ->orWhere('company', 'like', '%' . $request->search . '%')
+                    ->orWhere('location', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        $sort = $request->get('sort', 'latest');
+        if ($sort == 'oldest') {
+            $query->oldest();
+        } elseif ($sort == 'name_asc') {
+            $query->orderBy('title', 'asc');
+        } elseif ($sort == 'name_desc') {
+            $query->orderBy('title', 'desc');
+        } else {
+            $query->latest();
+        }
+
+        $experiences = $query->paginate(10)->appends($request->all());
+
+        return view('dashboard.experiences.index', compact('experiences'));
     }
 
     /**
@@ -64,15 +86,15 @@ class ExperienceController extends Controller
      */
     public function edit(Experience $experience)
     {
-        return view('dashboard.experiences.edit' , compact('experience'));
+        return view('dashboard.experiences.edit', compact('experience'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,Experience $experience)
+    public function update(Request $request, Experience $experience)
     {
-         $request->validate([
+        $request->validate([
             'title' => 'required',
             'company' => 'required',
             'location' => 'required',

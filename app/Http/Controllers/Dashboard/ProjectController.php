@@ -13,12 +13,29 @@ class ProjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $projects = project::latest()->paginate(10);
-        return view('dashboard.projects.index' , compact('projects'));
-    }
+        $query = Project::query();
 
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        $sort = $request->get('sort', 'latest');
+        if ($sort == 'oldest') {
+            $query->oldest();
+        } elseif ($sort == 'name_asc') {
+            $query->orderBy('title', 'asc');
+        } elseif ($sort == 'name_desc') {
+            $query->orderBy('title', 'desc');
+        } else {
+            $query->latest();
+        }
+
+        $projects = $query->paginate(10)->appends($request->all());
+
+        return view('dashboard.projects.index', compact('projects'));
+    }
     /**
      * Show the form for creating a new resource.
      */
@@ -37,7 +54,7 @@ class ProjectController extends Controller
             'image' => 'required',
         ]);
 
-        $path = $request->file('image')->store('uploads', 'custom' );
+        $path = $request->file('image')->store('uploads', 'custom');
 
         Project::create([
             'title' =>  $request->title,
@@ -63,21 +80,21 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        return view('dashboard.projects.edit' , compact('project'));
+        return view('dashboard.projects.edit', compact('project'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,Project $project)
+    public function update(Request $request, Project $project)
     {
-         $request->validate([
+        $request->validate([
             'title' => 'required',
         ]);
 
-        if($request->hasFile('image')){
+        if ($request->hasFile('image')) {
             File::delete(public_path($project->image));
-            $path = $request->file('image')->store('uploads', 'custom' );
+            $path = $request->file('image')->store('uploads', 'custom');
         }
 
         $project->update([

@@ -11,10 +11,32 @@ class EducationController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $educations = Education::latest()->paginate(10);
-        return view('dashboard.educations.index' , compact('educations'));
+        $query = Education::query();
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('collage', 'like', '%' . $request->search . '%')
+                    ->orWhere('degree', 'like', '%' . $request->search . '%')
+                    ->orWhere('location', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        $sort = $request->get('sort', 'latest');
+        if ($sort == 'oldest') {
+            $query->oldest();
+        } elseif ($sort == 'name_asc') {
+            $query->orderBy('collage', 'asc');
+        } elseif ($sort == 'name_desc') {
+            $query->orderBy('collage', 'desc');
+        } else {
+            $query->latest();
+        }
+
+        $educations = $query->paginate(10)->appends($request->all());
+
+        return view('dashboard.educations.index', compact('educations'));
     }
 
     /**
@@ -62,15 +84,15 @@ class EducationController extends Controller
      */
     public function edit(Education $education)
     {
-        return view('dashboard.educations.edit' , compact('education'));
+        return view('dashboard.educations.edit', compact('education'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,Education $education)
+    public function update(Request $request, Education $education)
     {
-         $request->validate([
+        $request->validate([
             'collage' => 'required',
             'location' => 'required',
             'degree' => 'required',

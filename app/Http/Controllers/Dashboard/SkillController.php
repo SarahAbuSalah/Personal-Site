@@ -11,12 +11,29 @@ class SkillController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $skills = Skill::latest()->paginate(10);
-        return view('dashboard.skills.index' , compact('skills'));
-    }
+        $query = Skill::query();
 
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        $sort = $request->get('sort', 'latest');
+        if ($sort == 'oldest') {
+            $query->oldest();
+        } elseif ($sort == 'name_asc') {
+            $query->orderBy('title', 'asc');
+        } elseif ($sort == 'name_desc') {
+            $query->orderBy('title', 'desc');
+        } else {
+            $query->latest();
+        }
+
+        $skills = $query->paginate(10)->appends($request->all());
+
+        return view('dashboard.skills.index', compact('skills'));
+    }
     /**
      * Show the form for creating a new resource.
      */
@@ -30,7 +47,7 @@ class SkillController extends Controller
      */
     public function store(Request $request)
     {
-         $request->validate([
+        $request->validate([
             'title' => 'required',
         ]);
         Skill::create([
@@ -53,13 +70,13 @@ class SkillController extends Controller
      */
     public function edit(Skill $skill)
     {
-        return view('dashboard.skills.edit' , compact('skill'));
+        return view('dashboard.skills.edit', compact('skill'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,Skill $skill)
+    public function update(Request $request, Skill $skill)
     {
         $request->validate([
             'title' => 'required',
