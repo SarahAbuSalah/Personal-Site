@@ -5,20 +5,23 @@
 @section('content')
 
     <!-- Page content -->
-    <section class="custom-contact-section py-5">
-        <div class="container px-4 px-lg-5 py-4">
-            <div class="row gx-5 justify-content-center">
-                <div class="col-lg-9 col-xl-8">
+    <section class="!bg-slate-50 min-h-[85vh] flex items-center py-5">
+        <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:px-5">
+            <div class="flex justify-center">
+                <div class="w-full lg:max-w-4xl">
                     <!-- Contact form card -->
-                    <div class="custom-form-card p-4 p-md-5">
+                    <div class="!bg-white !rounded-[28px] !border !border-slate-200 !shadow-sm p-6 md:p-8">
 
                         <!-- Header -->
-                        <div class="text-center mb-5">
-                            <span class="custom-badge mb-3">
+                        <div class="text-center mb-6">
+                            <span class="inline-block px-4 py-1.5 !bg-slate-100 !text-brand !border !border-slate-200 !rounded-full font-semibold text-[0.8rem] tracking-wide mb-3">
                                 <i class="bi bi-chat-dots me-1"></i> Get in Touch
                             </span>
-                            <h1 class="fw-bold display-6 text-dark mb-2">Let's work <span class="custom-gradient-text">together!</span></h1>
-                            <p class="text-muted mb-0" style="font-size: 0.95rem; color: #64748b !important;">Have a project in mind or want to chat? Send a message below.</p>
+                            <h1 class="mb-2 text-4xl font-bold !text-slate-900">
+                                Let's work
+                                <span class="!bg-gradient-to-br !from-brand !to-brand-light !bg-clip-text !text-transparent">together!</span>
+                            </h1>
+                            <p class="!text-slate-500 mb-0 text-[0.95rem]">Have a project in mind or want to chat? Send a message below.</p>
                         </div>
 
                         <!-- Form -->
@@ -26,44 +29,58 @@
                             @csrf
 
                             <!-- Name input -->
-                            <div class="form-floating mb-3">
-                                <input class="form-control @error('name') is-invalid @enderror" name="name" id="name" type="text" placeholder="Enter your name..." value="{{ old('name') }}" />
-                                <label for="name">Full Name</label>
+                            <div class="mb-4">
+                                <div class="relative flex items-center">
+                                    <input
+                                        class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-5 py-4 text-[0.95rem] text-slate-800 transition-all duration-300 placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                                        name="name" id="name" type="text" placeholder="Full Name" value="{{ old('name') }}" />
+                                </div>
                                 @error('name')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="mt-1 px-2 text-sm text-red-600">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <!-- Email address input -->
-                            <div class="form-floating mb-3">
-                                <input class="form-control @error('email') is-invalid @enderror" name="email" id="email" type="email" placeholder="Enter your email..." value="{{ old('email') }}" />
-                                <label for="email">Email Address</label>
+                            <div class="mb-4">
+                                <div class="relative flex items-center">
+                                    <input
+                                        class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-5 py-4 text-[0.95rem] text-slate-800 transition-all duration-300 placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                                        name="email" id="email" type="email" placeholder="Email Address" value="{{ old('email') }}" />
+                                </div>
                                 @error('email')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="mt-1 px-2 text-sm text-red-600">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <!-- Phone number input -->
-                            <div class="form-floating mb-3">
-                                <input class="form-control @error('phone') is-invalid @enderror" name="phone" id="phone" type="text" placeholder="Enter your phone..." value="{{ old('phone') }}" />
-                                <label for="phone">Phone Number</label>
+                            <div class="mb-4">
+                                <div class="relative flex items-center">
+                                    <input
+                                        class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-5 py-4 text-[0.95rem] text-slate-800 transition-all duration-300 placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                                        name="phone" id="phone" type="text" placeholder="Phone Number" value="{{ old('phone') }}" />
+                                </div>
                                 @error('phone')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="mt-1 px-2 text-sm text-red-600">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <!-- Message input -->
-                            <div class="form-floating mb-4">
-                                <textarea class="form-control @error('message') is-invalid @enderror" name="message" id="message" placeholder="Enter your message here..." style="height: 11rem">{{ old('message') }}</textarea>
-                                <label for="message">Message</label>
+                            <div class="mb-6">
+                                <div class="relative">
+                                    <textarea
+                                        class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-5 py-4 text-[0.95rem] text-slate-800 transition-all duration-300 placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                                        name="message" id="message" placeholder="Message" style="height: 11rem">{{ old('message') }}</textarea>
+                                </div>
                                 @error('message')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="mt-1 px-2 text-sm text-red-600">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <!-- Submit Button -->
-                            <div class="d-grid">
-                                <button class="btn custom-btn-primary btn-lg d-flex align-items-center justify-content-center gap-2" id="submitButton" type="submit">
+                            <div class="grid">
+                                <button
+                                    class="flex items-center justify-center gap-2 rounded-full bg-slate-800 px-6 py-4 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-brand-md"
+                                    id="submitButton" type="submit">
                                     <i class="bi bi-send-fill"></i> Send Message
                                 </button>
                             </div>

@@ -3,3 +3,8 @@
 @tailwind utilities;
 
 
+@media (min-width: 992px) {
+    .navbar-collapse.collapse {
+        visibility: visible !important;
+    }
+}

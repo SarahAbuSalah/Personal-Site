@@ -15,116 +15,70 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
         rel="stylesheet" />
-    <!-- Bootstrap icons-->
+    <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link href="{{ asset('css/styles.css') }}" rel="stylesheet" />
-
-
-
-    <!-- Custom Global Styling Match -->
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-
-        /* Navbar Custom Style */
-        .custom-navbar {
-            background-color: rgba(255, 255, 255, 0.9) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03) !important;
-        }
-
-        .custom-nav-link {
-            color: #64748b !important;
-            font-weight: 600;
-            transition: color 0.2s ease;
-            padding: 0.5rem 1rem !important;
-            border-radius: 50px;
-        }
-
-        .custom-nav-link:hover,
-        .custom-nav-link.active {
-            color: #8c4161 !important;
-            background-color: rgba(140, 65, 97, 0.06);
-        }
-
-        /* Footer Custom Style */
-        .custom-footer {
-            background-color: #ffffff !important;
-            border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
-            color: #64748b;
-        }
-
-    </style>
+    <!-- Tailwind (compiled via Vite) -->
+    @vite(['resources/css/app.css'])
 
     @yield('css')
 </head>
 
-<body class="d-flex flex-column h-100">
-    <main class="flex-shrink-0">
+<body class="flex min-h-screen flex-col font-['Plus_Jakarta_Sans',sans-serif] bg-slate-50 text-slate-800">
+    <main class="flex-1">
         <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-light py-3 sticky-top custom-navbar">
-            <div class="container px-5">
-                {{-- <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none"
-                    href="{{ route('front.index') }}">
-                    <div class="rounded-circle text-white d-flex align-items-center justify-content-center shadow-sm"
-                        style="width: 38px; height: 38px; background: linear-gradient(135deg, #8c4161 0%, #b86287 100%);">
-                        <i class="bi bi-terminal-fill small"></i>
-                    </div>
-                    <span class="fw-bold text-dark" style="letter-spacing: -0.5px;">
-                        {{ $settings['site_name'] ?? env('APP_NAME') }}
-                    </span>
-                </a> --}}
-                <a class="navbar-brand d-flex align-items-center gap-3 text-decoration-none"
-                    href="{{ route('front.index') }}">
-                    <div class="rounded-3 text-white d-flex align-items-center justify-content-center fw-black shadow-md"
-                        style="width: 40px; height: 40px; background: linear-gradient(135deg, #8c4161 0%, #b86287 100%); font-size: 1.1rem; border-radius: 12px !important;">
+        <nav
+            class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 py-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+            <div class="mx-auto flex w-full max-w-7xl items-center px-6 md:px-12">
+                <!-- Logo / Brand -->
+                <a class="flex items-center gap-3 no-underline" href="{{ route('front.index') }}">
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-light text-[1.1rem] font-black text-white shadow-md">
                         S
                     </div>
-                    <div class="d-flex flex-column text-start">
-                        <span class="fw-bold text-dark"
+                    <div class="flex flex-col text-left">
+                        <span class="font-bold text-slate-800"
                             style="font-size: 0.875rem; letter-spacing: -0.025em; line-height: 1.2;">PORTFOLIO</span>
-                        <span class="text-uppercase"
-                            style="font-size: 9px; color: #94a3b8; font-weight: 700; letter-spacing: 0.1em;">Control
-                            Panel</span>
+                        <span class="uppercase text-slate-400"
+                            style="font-size: 9px; font-weight: 700; letter-spacing: 0.1em;">Control Panel</span>
                     </div>
                 </a>
-                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+
+                <!-- Mobile Toggle Button -->
+                <button class="ml-auto rounded-lg border-0 p-2 text-slate-600 shadow-none lg:hidden" type="button"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
+                    onclick="document.getElementById('navbarSupportedContent').classList.toggle('hidden'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')">
+                    <i class="bi bi-list text-xl"></i>
                 </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 small fw-bolder">
-                        <li class="nav-item">
-                            <a class="nav-link custom-nav-link {{ request()->routeIs('front.index') ? 'active' : '' }}"
+
+                <!-- Navigation Links -->
+                <div class="hidden w-full lg:ml-auto lg:block lg:w-auto" id="navbarSupportedContent">
+                    <ul class="ml-auto flex flex-col gap-1 text-sm font-extrabold lg:flex-row lg:items-center">
+                        <li>
+                            <a class="block text-slate-500 font-semibold transition-colors duration-200 px-4 py-2 rounded-full hover:text-brand hover:bg-brand/5 {{ request()->routeIs('front.index') ? 'text-brand bg-brand/[0.06]' : '' }}"
                                 href="{{ route('front.index') }}">Home</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link custom-nav-link {{ request()->routeIs('front.resume') ? 'active' : '' }}"
+                        <li>
+                            <a class="block text-slate-500 font-semibold transition-colors duration-200 px-4 py-2 rounded-full hover:text-brand hover:bg-brand/5 {{ request()->routeIs('front.resume') ? 'text-brand bg-brand/[0.06]' : '' }}"
                                 href="{{ route('front.resume') }}">Resume</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link custom-nav-link {{ request()->routeIs('front.projects') ? 'active' : '' }}"
+                        <li>
+                            <a class="block text-slate-500 font-semibold transition-colors duration-200 px-4 py-2 rounded-full hover:text-brand hover:bg-brand/5 {{ request()->routeIs('front.projects') ? 'text-brand bg-brand/[0.06]' : '' }}"
                                 href="{{ route('front.projects') }}">Projects</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link custom-nav-link {{ request()->routeIs('front.contact') ? 'active' : '' }}"
+                        <li>
+                            <a class="block text-slate-500 font-semibold transition-colors duration-200 px-4 py-2 rounded-full hover:text-brand hover:bg-brand/5 {{ request()->routeIs('front.contact') ? 'text-brand bg-brand/[0.06]' : '' }}"
                                 href="{{ route('front.contact') }}">Contact</a>
                         </li>
-                        
+
                         @auth
-                            <li class="nav-item ms-lg-2">
-                                <a class="nav-link custom-nav-link text-success fw-bold"
+                            <li class="lg:ml-2">
+                                <a class="block text-slate-500 font-semibold transition-colors duration-200 px-4 py-2 rounded-full hover:text-brand hover:bg-brand/5 font-bold text-emerald-600"
                                     href="{{ route('dashboard') }}">Dashboard</a>
                             </li>
                         @else
-                            <li class="nav-item ms-lg-2">
-                                <a class="nav-link custom-nav-link" href="{{ route('login') }}">Login</a>
+                            <li class="lg:ml-2">
+                                <a class="block text-slate-500 font-semibold transition-colors duration-200 px-4 py-2 rounded-full hover:text-brand hover:bg-brand/5"
+                                    href="{{ route('login') }}">Login</a>
                             </li>
                         @endauth
                     </ul>
@@ -137,30 +91,26 @@
     </main>
 
     <!-- Footer-->
-    <footer class="py-4 mt-auto custom-footer">
-        <div class="container px-5">
-            <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                <div class="col-auto mb-2 mb-sm-0">
-                    <div class="small m-0 text-muted">Copyright &copy; {{ date('Y') }}
-                        <span class="fw-bold text-dark">{{ $settings['site_name'] ?? env('APP_NAME') }}</span>
+    <footer class="py-4 mt-auto bg-white border-t border-slate-200/80 text-slate-500">
+        <div class="mx-auto flex w-full max-w-7xl px-6 md:px-12">
+            <div class="flex w-full flex-col items-center justify-between sm:flex-row">
+                <div class="mb-2 sm:mb-0">
+                    <div class="m-0 text-sm text-slate-500">Copyright &copy; {{ date('Y') }}
+                        <span class="font-bold text-slate-800">{{ $settings['site_name'] ?? env('APP_NAME') }}</span>
                     </div>
                 </div>
-                <div class="col-auto">
-                    <a class="small text-decoration-none text-muted hover-primary" href="#!">Privacy</a>
-                    <span class="mx-2 text-muted">&middot;</span>
-                    <a class="small text-decoration-none text-muted hover-primary" href="#!">Terms</a>
-                    <span class="mx-2 text-muted">&middot;</span>
-                    <a class="small text-decoration-none text-muted hover-primary"
+                <div>
+                    <a class="text-sm text-slate-500 no-underline hover:text-brand" href="#!">Privacy</a>
+                    <span class="mx-2 text-slate-500">&middot;</span>
+                    <a class="text-sm text-slate-500 no-underline hover:text-brand" href="#!">Terms</a>
+                    <span class="mx-2 text-slate-500">&middot;</span>
+                    <a class="text-sm text-slate-500 no-underline hover:text-brand"
                         href="{{ route('front.contact') }}">Contact</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="{{ asset('js/scripts.js') }}"></script>
     @yield('js')
 </body>
 

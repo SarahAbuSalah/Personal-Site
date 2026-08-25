@@ -4,39 +4,44 @@
 
 @section('content')
 
-    <header class="custom-project-section py-5">
-        <div class="container px-4 px-lg-5 py-4">
+    <header class="!bg-slate-50 min-h-[85vh] flex items-center py-8">
+        <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:px-5">
 
             <!-- Back Button -->
-            <div class="row justify-content-center mb-4">
-                <div class="col-lg-10">
-                    <a href="{{ route('front.projects') }}" class="btn custom-btn-outline px-3 py-2 d-inline-flex align-items-center gap-2" style="font-size: 0.9rem;">
+            <div class="mb-6 flex justify-center">
+                <div class="w-full lg:max-w-5xl">
+                    <a href="{{ route('front.projects') }}"
+                        class="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-[0.9rem] font-semibold text-slate-700 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
                         <i class="bi bi-arrow-left"></i> Back to Projects
                     </a>
                 </div>
             </div>
 
             <!-- Project Details Card -->
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="custom-project-card p-4 p-md-5">
-                        <div class="row gx-5 align-items-center">
+            <div class="flex justify-center">
+                <div class="w-full lg:max-w-5xl">
+                    <div class="!bg-white !rounded-[32px] !border !border-slate-200 !shadow-sm overflow-hidden p-6 md:p-10">
+                        <div class="grid items-center gap-10 lg:grid-cols-2">
 
                             <!-- Content Side -->
-                            <div class="col-lg-6 mb-4 mb-lg-0">
-                                <span class="custom-badge mb-3">
-                                    <i class="bi bi-folder2-open me-1"></i> Web Application
-                                </span>
-                                <h1 class="fw-bold text-slate-800 mb-3 lh-base" style="color: #1e293b; font-size: 2.25rem;">
+                            <div>
+                                <div class="mb-4 flex items-center gap-2">
+                                    <span class="inline-block w-2 h-2 !bg-brand rounded-full"></span>
+                                    <span class="text-[0.75rem] font-bold uppercase tracking-wide !text-slate-500">Web Application</span>
+                                </div>
+
+                                <h1 class="mb-4 text-3xl md:text-4xl font-bold leading-tight !text-slate-800">
                                     {{ $project->title }}
                                 </h1>
-                                <p class="mb-4 lh-lg" style="color: #64748b; font-size: 1.05rem;">
+
+                                <p class="mb-8 text-[1rem] leading-relaxed !text-slate-500">
                                     {{ $project->description }}
                                 </p>
 
                                 @if(!empty($project->link))
-                                    <div class="d-flex gap-3">
-                                        <a href="{{ $project->link }}" target="_blank" class="btn custom-btn-primary px-4 py-3 d-inline-flex align-items-center gap-2">
+                                    <div class="flex gap-3">
+                                        <a href="{{ $project->link }}" target="_blank"
+                                            class="inline-flex items-center gap-2 rounded-full bg-slate-800 px-6 py-3.5 font-semibold text-white no-underline shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-brand-md">
                                             <span>Live Preview</span>
                                             <i class="bi bi-arrow-up-right"></i>
                                         </a>
@@ -45,13 +50,13 @@
                             </div>
 
                             <!-- Image Side -->
-                            <div class="col-lg-6">
-                                <div class="ratio ratio-4x3 rounded-4 overflow-hidden bg-slate-50 border border-slate-100 shadow-sm">
+                            <div>
+                                <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
                                     @if(!empty($project->image))
-                                        <img class="object-fit-cover w-100 h-100" src="{{ asset($project->image) }}" alt="{{ $project->title }}" />
+                                        <img class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" src="{{ asset($project->image) }}" alt="{{ $project->title }}" />
                                     @else
-                                        <div class="d-flex align-items-center justify-content-center text-muted">
-                                            <i class="bi bi-image fs-1"></i>
+                                        <div class="flex h-full w-full items-center justify-center text-slate-400">
+                                            <i class="bi bi-image text-4xl"></i>
                                         </div>
                                     @endif
                                 </div>
