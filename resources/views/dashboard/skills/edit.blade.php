@@ -2,11 +2,10 @@
     <div class="py-10 bg-slate-50/50 min-h-screen">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-            <!-- رأس الصفحة -->
             <div class="flex items-center justify-between bg-white p-8 rounded-3xl shadow-xs border border-slate-200">
                 <div>
                     <h2 class="font-bold text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                        Edit Skill <span>⚡</span>
+                        Edit Skill <i class="fa-solid fa-bolt text-amber-400"></i>
                     </h2>
                     <p class="text-sm text-slate-500 font-normal mt-1">
                         Update your professional skill title.
@@ -20,7 +19,6 @@
                 </a>
             </div>
 
-            <!-- نموذج التعديل داخل الكارت الفخم -->
             <div class="bg-white rounded-3xl shadow-xs border border-slate-200 overflow-hidden">
                 <div class="p-8">
                     <form action="{{ route('skills.update', $skill->id) }}" method="POST" class="space-y-6">

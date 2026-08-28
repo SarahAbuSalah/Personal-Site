@@ -6,7 +6,7 @@
                 class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-8 rounded-3xl shadow-xs border border-slate-200">
                 <div>
                     <h2 class="font-bold text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                        Experiences Management <span>💡</span>
+                        Experiences Management <i class="fa-solid fa-lightbulb text-amber-500"></i>
                     </h2>
                     <p class="text-sm text-slate-500 font-normal mt-1">
                         Manage your professional work history and experience details.
@@ -64,7 +64,6 @@
                 </form>
             </div>
 
-            <!-- جدول البيانات داخل الكارت الفخم -->
             <div class="bg-white rounded-3xl shadow-xs border border-slate-200 overflow-hidden">
                 <div class="p-8">
                     <div class="overflow-x-auto rounded-2xl border border-slate-100 shadow-xs">
@@ -95,7 +94,7 @@
                                             <div class="flex items-center gap-2">
                                                 <div
                                                     class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs">
-                                                    <i class="fa-solid fa-building"></i>
+                                                    <i class="fa-solid fa-building text-[#b86287]"></i>
                                                 </div>
                                                 {{ $experience->company }}
                                             </div>
@@ -153,7 +152,6 @@
                         </table>
                     </div>
 
-                    <!-- أزرار الترقيم (Pagination) تظهر دائماً وتدعم الفلتر والبحث -->
                     <div class="mt-6">
                         {{ $experiences->appends(request()->all())->links() }}
                     </div>

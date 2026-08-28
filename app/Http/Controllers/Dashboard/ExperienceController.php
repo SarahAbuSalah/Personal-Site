@@ -58,8 +58,8 @@ class ExperienceController extends Controller
             'title' => 'required',
             'company' => 'required',
             'location' => 'required',
-            'start_date' => 'required',
-            'end_date' => 'required',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
         ]);
         Experience::create([
             'title' =>  $request->title,
@@ -98,8 +98,8 @@ class ExperienceController extends Controller
             'title' => 'required',
             'company' => 'required',
             'location' => 'required',
-            'start_date' => 'required',
-            'end_date' => 'required',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
         ]);
         $experience->update([
             'title' =>  $request->title,
@@ -112,7 +112,6 @@ class ExperienceController extends Controller
         flash()->success('Experience Updated Successfully!');
         return  redirect()->route('experiences.index');
     }
-
     /**
      * Remove the specified resource from storage.
      */

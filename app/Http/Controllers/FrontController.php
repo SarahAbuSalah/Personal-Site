@@ -34,7 +34,6 @@ class FrontController extends Controller
 {
     $query = Project::query();
 
-    // البحث
     if ($request->filled('search')) {
         $query->where(function($q) use ($request) {
             $q->where('title', 'like', '%' . $request->search . '%')
@@ -42,8 +41,7 @@ class FrontController extends Controller
         });
     }
 
-    // الترتيب (الفلتر)
-    $sort = $request->get('sort', 'latest'); // الافتراضي الأحدث
+    $sort = $request->get('sort', 'latest');
     if ($sort == 'oldest') {
         $query->oldest();
     } elseif ($sort == 'name_asc') {

@@ -10,6 +10,7 @@ use App\Models\ContactMessage;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage; 
 
 class DashboardController extends Controller
 {
@@ -38,6 +39,12 @@ class DashboardController extends Controller
     public function settings_save(Request $request)
     {
         if ($request->hasFile('profile_image')) {
+            $oldImage = Setting::where('key', 'profile_image')->value('value');
+
+            if ($oldImage && Storage::disk('public')->exists($oldImage)) {
+                Storage::disk('public')->delete($oldImage);
+            }
+
             $imagePath = $request->file('profile_image')->store('profile', 'public');
 
             Setting::updateOrCreate(
@@ -63,6 +70,10 @@ class DashboardController extends Controller
         $user = auth()->user();
 
         if ($request->hasFile('profile_image')) {
+            if ($user->profile_image && Storage::disk('public')->exists($user->profile_image)) {
+                Storage::disk('public')->delete($user->profile_image);
+            }
+
             $imagePath = $request->file('profile_image')->store('profile', 'public');
 
             $user->profile_image = $imagePath;

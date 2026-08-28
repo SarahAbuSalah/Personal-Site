@@ -1,13 +1,11 @@
 <x-app-layout>
     <div class="py-10 bg-slate-50/50 min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-
-            <!-- رأس الصفحة -->
             <div
                 class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-8 rounded-3xl shadow-xs border border-slate-200">
                 <div>
                     <h2 class="font-bold text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                        Skills Management <span>⚡</span>
+                        Skills Management <i class="fa-solid fa-bolt text-amber-400"></i>
                     </h2>
                     <p class="text-sm text-slate-500 font-normal mt-1">
                         Manage your professional skills and expertise.
@@ -64,8 +62,6 @@
                     </div>
                 </form>
             </div>
-
-            <!-- جدول البيانات داخل الكارت الفخم -->
             <div class="bg-white rounded-3xl shadow-xs border border-slate-200 overflow-hidden">
                 <div class="p-8">
                     <div class="overflow-x-auto rounded-2xl border border-slate-100 shadow-xs">
@@ -90,7 +86,7 @@
                                             <div class="flex items-center gap-2">
                                                 <div
                                                     class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs">
-                                                    <i class="fa-solid fa-bolt"></i>
+                                                    <i class="fa-solid fa-bolt text-amber-400"></i>
                                                 </div>
                                                 {{ $skill->title }}
                                             </div>
@@ -134,8 +130,6 @@
                             </tbody>
                         </table>
                     </div>
-
-                    <!-- أزرار الترقيم (Pagination) -->
                     <div class="mt-6">
                         {{ $skills->appends(request()->all())->links() }}
                     </div>

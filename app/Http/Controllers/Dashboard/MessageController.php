@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Dashboard;
 
-use App\Models\Message; // استخدام مودل واحد موحد
+use App\Models\Message; 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
 class MessageController extends Controller
 {
-    public function index(Request $request) // تغيير اسم الدالة من messages إلى index
+    public function index(Request $request) 
 {
     $query = Message::query();
 

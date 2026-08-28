@@ -1,13 +1,11 @@
 <x-app-layout>
     <div class="py-10 bg-slate-50/50 min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-
-            <!-- رأس الصفحة -->
             <div
                 class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-8 rounded-3xl shadow-xs border border-slate-200">
                 <div>
                     <h2 class="font-bold text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                        Educations Management <span>🎓</span>
+                        Educations Management <i class="fa-solid fa-graduation-cap text-black"></i>
                     </h2>
                     <p class="text-sm text-slate-500 font-normal mt-1">
                         Manage your academic background and educational degrees.
@@ -91,7 +89,7 @@
                                             <div class="flex items-center gap-3">
                                                 <div
                                                     class="w-8 h-8 rounded-xl bg-[#8c4161]/10 flex items-center justify-center text-sm shadow-sm border border-[#8c4161]/20">
-                                                    <i class="fa-solid fa-building-columns"></i>
+                                                    <i class="fa-solid fa-building-columns text-slate-600"></i>
                                                 </div>
                                                 {{ $education->collage }}
                                             </div>
@@ -154,8 +152,6 @@
                             </tbody>
                         </table>
                     </div>
-
-                    <!-- أزرار الترقيم (Pagination) مع الحفاظ على معاملات البحث والترتيب -->
                     <div class="mt-6">
                         {{ $educations->appends(request()->all())->links() }}
                     </div>

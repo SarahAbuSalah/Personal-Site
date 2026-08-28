@@ -63,7 +63,7 @@
             <div class="flex justify-center">
                 <div class="w-full text-center lg:max-w-3xl">
                     <span
-                        class="inline-block px-4 py-1.5 bg-slate-100 text-brand border border-slate-200 rounded-full font-semibold text-[0.8rem] tracking-wide mb-2">Introduction</span>
+                        class="inline-block px-4 py-1.5 bg-slate-100 text-brand border border-slate-200 rounded-full font-semibold text-[0.8rem] tracking-wide mb-2"><i class="bi bi-stars me-1"></i>Introduction</span>
                     <h2 class="mb-3 text-4xl font-bold text-slate-800">About <span
                             class="bg-gradient-to-br from-slate-800 to-slate-500 bg-clip-text text-transparent">Me</span>
                     </h2>

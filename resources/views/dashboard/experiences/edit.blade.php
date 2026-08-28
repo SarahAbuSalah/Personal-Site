@@ -1,12 +1,10 @@
 <x-app-layout>
     <div class="py-10 bg-slate-50/50 min-h-screen">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-
-            <!-- رأس الصفحة -->
             <div class="flex items-center justify-between bg-white p-8 rounded-3xl shadow-xs border border-slate-200">
                 <div>
                     <h2 class="font-bold text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                        Edit Experience <span>💡</span>
+                        Edit Experience <i class="fa-solid fa-lightbulb text-amber-500"></i>
                     </h2>
                     <p class="text-sm text-slate-500 font-normal mt-1">
                         Update your professional work history and experience details.
@@ -20,7 +18,6 @@
                 </a>
             </div>
 
-            <!-- نموذج التعديل داخل الكارت الفخم -->
             <div class="bg-white rounded-3xl shadow-xs border border-slate-200 overflow-hidden">
                 <div class="p-8">
                     <form action="{{ route('experiences.update', $experience->id) }}" method="POST" class="space-y-6">
@@ -54,16 +51,14 @@
                             <!-- Start Date -->
                             <div>
                                 <x-input-label for="start_date" :value="__('Start Date')" class="text-slate-700 font-semibold mb-1" />
-                                <x-text-input id="start_date" class="block mt-1 w-full rounded-2xl border-slate-200 focus:border-[#8c4161] focus:ring-[#8c4161] shadow-2xs" type="date" name="start_date" :value="old('start_date', $experience->start_date)" required autocomplete="start_date" />
-                                <x-input-error :messages="$errors->get('start_date')" class="mt-2" />
+<x-text-input id="start_date" class="block mt-1 w-full rounded-2xl border-slate-200 focus:border-[#8c4161] focus:ring-[#8c4161] shadow-2xs" type="date" name="start_date" :value="old('start_date', optional($experience->start_date)->format('Y-m-d'))" required autocomplete="start_date" />                                <x-input-error :messages="$errors->get('start_date')" class="mt-2" />
                             </div>
 
                             <!-- End Date -->
                             <div>
                                 <x-input-label for="end_date" :value="__('End Date')" class="text-slate-700 font-semibold mb-1" />
-                                <x-text-input id="end_date" class="block mt-1 w-full rounded-2xl border-slate-200 focus:border-[#8c4161] focus:ring-[#8c4161] shadow-2xs" type="date" name="end_date" :value="old('end_date', $experience->end_date)" autocomplete="end_date" />
-                                <x-input-error :messages="$errors->get('end_date')" class="mt-2" />
-                            </div>
+<x-text-input id="end_date" class="block mt-1 w-full rounded-2xl border-slate-200 focus:border-[#8c4161] focus:ring-[#8c4161] shadow-2xs" type="date" name="end_date" :value="old('end_date', optional($experience->end_date)->format('Y-m-d'))" autocomplete="end_date" />                                <x-input-error :messages="$errors->get('end_date')" class="mt-2" />
+                                </div>
                         </div>
 
                         <!-- Description -->

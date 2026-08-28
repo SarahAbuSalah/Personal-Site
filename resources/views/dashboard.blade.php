@@ -5,7 +5,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-8 rounded-2xl shadow-sm border border-slate-200 ">
                 <div>
                     <h2 class="font-bold text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                        Welcome back, {{ Auth::user()->name ?? 'Super Admin' }} <span>👋</span>
+                        Welcome back, {{ Auth::user()->name ?? 'Super Admin' }} <i class="fa-solid fa-hands-clapping text-amber-500"></i>
                     </h2>
                     <p class="text-sm text-slate-500 font-normal mt-1">
                         Here's an overview of your portfolio's performance.
@@ -108,7 +108,7 @@
                             <div class="flex items-center justify-between py-2 border-b border-slate-50 last:border-0">
                                 <div class="flex items-center gap-4">
                                     <div class="w-10 h-10 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center  border border-slate-200">
-                                        <i class="fa-solid fa-rocket"></i>
+                                       <i class="fa-solid fa-rocket text-brand"></i>
                                     </div>
                                     <div>
                                         <h4 class="font-semibold text-sm text-slate-800">
@@ -142,7 +142,7 @@
                            onmouseout="this.style.borderColor='#e2e8f0'; this.style.backgroundColor='transparent';">
                             <div class="flex items-center gap-3.5">
                                 <div class="w-9 h-9 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600 border border-slate-200">
-                                    💡
+                                   <i class="fa-solid fa-lightbulb text-amber-500"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-semibold text-xs text-slate-800">Manage Experience</h4>
@@ -159,7 +159,7 @@
                            onmouseout="this.style.borderColor='#e2e8f0'; this.style.backgroundColor='transparent';">
                             <div class="flex items-center gap-3.5">
                                 <div class="w-9 h-9 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600 border border-slate-200">
-                                    💬
+                                   <i class="fa-solid fa-comment text-slate-400"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-semibold text-xs text-slate-800">Check Messages</h4>
@@ -176,7 +176,7 @@
                            onmouseout="this.style.borderColor='#e2e8f0'; this.style.backgroundColor='transparent';">
                             <div class="flex items-center gap-3.5">
                                 <div class="w-9 h-9 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600 border border-slate-200">
-                                    ⚙️
+                                   <i class="fa-solid fa-gear text-slate-400"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-semibold text-xs text-slate-800">Settings</h4>

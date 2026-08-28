@@ -2,11 +2,10 @@
     <div class="py-10 bg-slate-100 min-h-screen">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-            <!-- رأس الصفحة -->
             <div class="flex items-center justify-between bg-white p-8 rounded-2xl shadow-sm border border-slate-200 ">
                 <div>
                     <h2 class="font-bold text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                        Site Settings <span>⚙️</span>
+                        Site Settings <i class="fa-solid fa-gear text-slate-400"></i>
                     </h2>
                     <p class="text-sm text-slate-500 font-normal mt-1">
                         Manage your website general information and social media links.
@@ -14,7 +13,6 @@
                 </div>
             </div>
 
-            <!-- فورم الإعدادات -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="p-8">
 
@@ -31,11 +29,10 @@
                         </div>
                     @endif
 
-                    <!-- الفورم الوحيدة والشاملة -->
                     <form action="{{ route('settings.update') }}" method="POST" enctype="multipart/form-data"
                         class="space-y-6">
                         @csrf
-                        @method('PUT') <!-- أو POST حسب ما هو معرف في الـ Route لديكِ -->
+                        @method('PUT') 
 
                         <!-- Site Name -->
                         <div>

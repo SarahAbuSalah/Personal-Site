@@ -97,10 +97,10 @@
                         @empty
                             <div class="text-center py-12 !bg-white !rounded-2xl !border !border-slate-200 !shadow-sm">
                                 <i class="bi bi-folder-x mb-3 block text-4xl !text-brand"></i>
-                                <h4 class="mb-2 font-bold !text-slate-800">لا توجد مشاريع مطابقة</h4>
-                                <p class="mb-4 text-sm !text-slate-500">لم نتمكن من العثور على أي نتائج تتطابق مع بحثك أو الفلتر المختار.</p>
+                                <h4 class="mb-2 font-bold !text-slate-800">No matching projects</h4>
+                                <p class="mb-4 text-sm !text-slate-500">We were unable to find any results that match your search or selected filter..</p>
                                 <a href="{{ route('front.projects') }}"
-                                    class="inline-block rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50">عرض كل المشاريع</a>
+                                    class="inline-block rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"> View all projects </a>
                             </div>
                         @endforelse
                     </div>

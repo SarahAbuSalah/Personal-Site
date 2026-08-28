@@ -6,7 +6,7 @@ use App\Models\project;
 use App\Models\Education;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage; 
 
 class ProjectController extends Controller
 {
@@ -61,7 +61,6 @@ class ProjectController extends Controller
             'image' =>  $path,
             'description' =>  $request->description,
             'link' =>  $request->link,
-
         ]);
         flash()->success('Project Created Successfully!');
         return  redirect()->route('projects.index');
@@ -92,14 +91,18 @@ class ProjectController extends Controller
             'title' => 'required',
         ]);
 
+        $path = $project->image;
+
         if ($request->hasFile('image')) {
-            File::delete(public_path($project->image));
+            if ($project->image && Storage::disk('custom')->exists($project->image)) {
+                Storage::disk('custom')->delete($project->image);
+            }
             $path = $request->file('image')->store('uploads', 'custom');
         }
 
         $project->update([
             'title' =>  $request->title,
-            'image' =>  $path ?? $project->image,
+            'image' =>  $path,
             'description' =>  $request->description,
             'link' =>  $request->link,
         ]);
@@ -112,7 +115,10 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project)
     {
-        File::delete(public_path($project->image));
+        if ($project->image && Storage::disk('custom')->exists($project->image)) {
+            Storage::disk('custom')->delete($project->image);
+        }
+
         $project->delete();
         flash()->warning('Project Deleted Successfully!');
         return  redirect()->route('projects.index');
